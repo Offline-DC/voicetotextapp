@@ -4,6 +4,16 @@
 
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
+    <!-- Dumb Keys (Dumb TT9) is the app that calls our recognizer. When it starts
+         listening, Android checks Dumb Keys' RECORD_AUDIO permission on our
+         behalf, and on newer Android that check fails unless Dumb Keys is
+         visible to us (package visibility): the caller is rejected as having no
+         microphone permission and Dumb Keys shows "No microphone permission".
+         Seen on the TCL Flip 4 (T440U, Android 16), TCL issue 2180. -->
+    <queries>
+        <package android:name="com.offlineinc.dumbtt9" />
+    </queries>
+
     <application
         android:allowBackup="true"
         android:label="Voice to Text"
